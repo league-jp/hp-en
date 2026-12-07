@@ -142,6 +142,7 @@
   .profile-table th { font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-faint); width: 11rem; white-space: nowrap; }
   .profile-table td { color: var(--ink); font-size: 0.98rem; }
   .profile-table tr.opt-row:has(td:empty) { display: none; } /* 資本金が未提出のときは行ごと非表示 */
+  .profile-table tr:has(a[href="mailto:"]) { display: none; } /* 問い合わせ用メールアドレスが未提出のときは行ごと非表示 */
   .profile-table td.opt-fallback:empty::before { content: "Import / Wholesale / Retail business"; } /* 事業概要が未提出のときのデフォルト文言 */
 
   footer { border-top: 1px solid var(--rule); padding: 2.2rem 0 3rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.8rem; }
@@ -297,6 +298,7 @@
         <tr><th>Company name</th><td>[[COMPANY_NAME]]</td></tr>
         <tr><th>Representative</th><td>[[CEO_NAME]]</td></tr>
         <tr><th>Address</th><td>[[ADDRESS]]</td></tr>
+        <tr><th>Email</th><td><a href="mailto:[[EMAIL]]">[[EMAIL]]</a></td></tr>
         <tr><th>Founded</th><td>[[FOUNDED_YEAR]]</td></tr>
         <tr class="opt-row"><th>Capital</th><td>[[CAPITAL]]</td></tr>
         <tr><th>Business</th><td class="opt-fallback">[[BUSINESS_OVERVIEW]]</td></tr>
