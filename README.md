@@ -32,6 +32,16 @@ Googleフォーム → Google Apps Script（GAS）→ このリポジトリ → 
 | `images/`・`logos/` | 全クライアント共通の画像（未提出時の代わりの画像、パートナーロゴなど） |
 | `template/site-template-master.html` | 自動生成に使うテンプレート（`template/index.html` も同じ内容にしておく） |
 | `gas/` | 自動生成の GAS のコードと設定手順 |
+| `.github/` | 公開ページの自動点検（下記） |
+
+## 公開ページの自動点検（GitHub Actions）
+
+GitHub Pages の公開処理が「成功」なのに、一部のページが空（0バイト）で公開される不具合があったため（2026年12月）、自動で点検している。
+
+- 公開処理が終わるたびと1時間ごとに、公開サイトの中身とリポジトリのファイル（`sites/`・`docs/`・`template/`・`images/`・`logos/`）が一致しているかを確認する
+- 一致しないファイルがあれば、GitHub Pages の公開処理を自動でやり直し、結果を Slack に通知する（異常がなければ通知しない）
+- 通知先はリポジトリの Settings → Secrets and variables → Actions の `SLACK_WEBHOOK_URL`
+- 手動で点検したいときは、GitHub の Actions タブ →「Pages health check」→「Run workflow」
 
 ## クライアントから移管依頼があった際の手順リンク
 

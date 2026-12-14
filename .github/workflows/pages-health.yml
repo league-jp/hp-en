@@ -1,0 +1,36 @@
+# GitHub Pages の公開ページが空になっていないかを点検し、異常があれば自動で公開をやり直す。
+# 2026-12-14 に、公開処理は「成功」なのに一部のページが0バイトで公開される不具合があったため追加。
+name: Pages health check
+
+on:
+  page_build:          # 公開処理が終わるたび
+  schedule:
+    - cron: '17 * * * *'   # 念のため1時間ごと
+  workflow_dispatch:   # Actions の画面から手動で実行
+
+permissions:
+  contents: read
+  pages: write
+
+concurrency:
+  group: pages-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # この点検自身がやり直した公開処理では、もう一度点検を走らせない（同じ実行の中で確認済み）
+    if: github.event_name != 'page_build' || github.event.build.pusher.login != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 公開ページを点検
+        run: bash .github/pages-health/check.sh
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          INITIAL_WAIT: ${{ github.event_name == 'page_build' && '90' || '0' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
