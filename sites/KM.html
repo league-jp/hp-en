@@ -33,7 +33,7 @@
   a { color: var(--brand-text); }
 
   nav { border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px); }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 0; }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 1.1rem; padding-bottom: 1.1rem; } /* 左右の余白は .wrap のものを使う（padding を一括指定するとスマホでロゴが画面の端に貼りつく） */
   .wordmark { display: flex; align-items: center; gap: 0.6rem; font-family: 'Fraunces', serif; font-weight: 560; font-size: 1.15rem; color: var(--ink); }
   .wordmark img { height: 1.6rem; width: auto; }
   .wordmark img[src=""] { display: none; } /* 会社ロゴが未提出のときは非表示（社名テキストのみ表示） */
