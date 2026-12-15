@@ -16,9 +16,9 @@
     --ink-soft: #48596a;
     --ink-faint: #8598a5;
     --rule: #cfdde3;
-    --brand: #3f7396;       /* クライアントの「基調色」をそのままCSS変数に流し込む */
-    --brand-light: #3f7396;
-    --brand-wash: color-mix(in srgb, #3f7396 16%, var(--paper));
+    --brand: #90a5ee;       /* クライアントの「基調色」をそのままCSS変数に流し込む */
+    --brand-light: #90a5ee;
+    --brand-wash: color-mix(in srgb, #90a5ee 16%, var(--paper));
     /* 明るい背景に載せる文字・線用。基調色が白や薄い色でも読めるよう、明るさを上限0.55に抑える（濃い基調色はそのまま） */
     --brand-text: color-mix(in srgb, var(--brand) 55%, var(--ink));
     --warm: #b9803a;
@@ -147,6 +147,26 @@
 
   footer { border-top: 1px solid var(--rule); padding: 2.2rem 0 3rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.8rem; }
   footer .fine { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-faint); }
+
+  /* ---------------- ichobi 専用：基調色 #90a5ee（ロゴの色）を帯・線に広く使う ---------------- */
+  :root {
+    --brand-line: color-mix(in srgb, var(--brand) 45%, var(--paper));
+    --brand-band: color-mix(in srgb, var(--brand) 20%, #ffffff);
+  }
+  nav { border-bottom: 3px solid var(--brand); }
+  .hero { border-bottom: 6px solid var(--brand); }
+  section { border-top: 1px solid var(--brand-line); }
+  #services, #process { background: var(--brand-band); }
+  .section-head { flex-direction: column; gap: 0.9rem; }
+  .section-head::after { content: ''; width: 3rem; height: 3px; background: var(--brand); border-radius: 2px; }
+  .ceo-byline { background: var(--brand-band); border-color: var(--brand-line); border-left: 4px solid var(--brand); }
+  .service-row, .partner-cat, .profile-table tr { border-top-color: var(--brand-line); }
+  .partner-cat { border-top: 3px solid var(--brand); }
+  .process-step::before { background: var(--brand); width: 2px; }
+  .process-num { border: 2px solid var(--brand); background: #fff; }
+  .about-photo, .services-photo, .ref-thumbs img, .ref-product, .giftshow-block { border-color: var(--brand-line); }
+  .giftshow-block { background: #fff; }
+  footer { border-top: 3px solid var(--brand); }
 </style>
 </head>
 <body>
