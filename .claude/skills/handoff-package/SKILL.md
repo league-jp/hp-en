@@ -42,7 +42,8 @@ allowed-tools:
 
 ### 4. 実際に使われているローカル画像だけを特定してコピーする
 
-- コピーした `index.html` の中身を読み、`../images/...` および `../logos/...` という相対パス参照を（`src=`, `href=`, `url(...)` などから）すべて拾い出す。`Grep` で `\.\./(images|logos)/[^"'\)]+` のようなパターンを使うと洗い出しやすい。
+- コピーした `index.html` の中身を読み、`../images/...` および `../logos/...` という相対パス参照を（`src=`, `href=`, `url(...)` などから）すべて拾い出す。`Grep` で `\.\./(images|logos)/[^"'\)\s]+` のようなパターンを使うと洗い出しやすい（`\s` を除外しないと、CSSコメント内の「`../images/clients/xxx/about.jpg を差し込み）`」のような説明文まで拾ってしまう）。
+- クライアントごとの画像は `images/clients/<slug>/` にある（GAS で生成したページ・2026年11月の取り込み以降）。このサブフォルダ構造も保ってコピーする。
 - **絶対URL（`http://`・`https://`）で参照されている画像（Google Drive由来の会社ロゴ・代表者写真・Topの背景など）はコピー対象外**。触らない。
 - 拾い出した各パスについて、リポジトリ直下の `images/<file>`・`logos/<file>` が実在するか確認する。実在すれば作業フォルダの `images/`・`logos/` に同名でコピーする（サブパスがあればディレクトリ構造も保つ）。実在しない場合は壊れた参照として警告リストに残し、作業は止めずに続行する。
 - **他クライアントのファイルを混ぜない**：ここでコピーするのは、このページが実際に参照しているファイルだけ。`images/`・`logos/` フォルダを丸ごとコピーしない。
@@ -59,10 +60,13 @@ allowed-tools:
 
 ### 7. ZIPに圧縮する
 
-- 作業フォルダ（`index.html` + `images/` + `logos/`）ごと ZIP に圧縮する。例（PowerShell）:
+- 作業フォルダの中身（`index.html` + `images/` + `logos/`）を ZIP に圧縮する。**`tar` を使う**（Windows 10 以降・Mac に標準で入っている）:
   ```powershell
-  Compress-Archive -Path "<work>\*" -DestinationPath "<work>.zip" -Force
+  tar.exe -a -c -f "<work>.zip" -C "<work>" index.html images logos
   ```
+  Mac では `tar -a -c -f "<work>.zip" -C "<work>" index.html images logos`（`-a` は拡張子 `.zip` を見て ZIP 形式にする指定）。Linux の GNU tar は ZIP を作れないので、`cd "<work>" && zip -r "<work>.zip" index.html images logos` を使う。既に同名の ZIP がある場合は、ユーザーに確認してから削除して作り直す。
+- **`Compress-Archive`（Windows PowerShell 5.1）は使わない**：ZIP 内のパスが `images\clients\...` のように `\` 区切りになり、Mac で展開すると画像がフォルダに入らず表示されなくなる。
+- 圧縮後、ZIP 内のパスがすべて `/` 区切りで、`index.html` が先頭階層にあることを確認する（例：PowerShell で `[IO.Compression.ZipFile]::OpenRead(...)` の `Entries` を一覧する）。
 - 完成したZIPのフルパスをユーザーに報告する。
 
 ### 8. 最後の報告
